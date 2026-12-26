@@ -463,7 +463,8 @@
     <!-- Footer -->
     <footer class="footer bg-light text-center py-3 mt-4">
       <div class="container">
-        <small>© 2025 Camryn Carter. All rights reserved.</small>
+        <small>© 2025 Camryn Carter. All rights reserved.</small><br>
+          <small id="lastUpdated"></small>
       </div>
     </footer>
 
@@ -543,5 +544,18 @@
       });
     })();
   </script>
-</body>
+    <script>
+      (function () {
+        var el = document.getElementById('lastUpdated');
+        if (!el) return;
+        var d = new Date(document.lastModified);
+        var formatted = d.toLocaleString('en-US', {
+          timeZone: 'America/New_York',
+          month: 'long', day: 'numeric', year: 'numeric',
+          hour: 'numeric', minute: '2-digit', hour12: true
+        });
+        el.textContent = 'Last updated: ' + formatted + ' ET';
+      })();
+    </script>
+  </body>
 </html>
